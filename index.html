@@ -158,6 +158,9 @@
     display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; vertical-align: 1px;
     background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700;
   }
+  /* EPの役務：脱毛効果あり＝緑の塗り、EP機能のみ＝グレーの枠線 */
+  .select-face .cat-tag.ep-hair { background: #1f8a4c; color: #fff; }
+  .select-face .cat-tag.ep-only { background: transparent; color: var(--muted); border: 1px solid var(--muted); }
   .select-wrap select {
     position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
     font-size: 16px; /* iOSで選択時に画面が拡大されないよう16px */
@@ -434,7 +437,7 @@
 </main>
 
 <ul class="note">
-  <li>金額は価格表（価格表 (8).xlsx）の「金額」を定価として、選択した割引を適用しています（1円未満は、当日割引・追加割引は四捨五入、特別割引は0.1円以上を繰り上げ）。新規・追加タブには、A列「使用用途」に応じたプランを表示しています。</li>
+  <li>金額は価格表（価格表 (9).xlsx）の「金額」を定価として、選択した割引を適用しています（1円未満は、当日割引・追加割引は四捨五入、特別割引は0.1円以上を繰り上げ）。新規・追加タブには、A列「使用用途」に応じたプランを表示しています。</li>
   <li class="staff" data-for="new">OPEN記念特別割（新規のみ）は「12回以上」かつ「セットプラン（ALL、またはかっこの外に ＋ を含む）」が対象で、当日裁量割引後の金額からさらに10%／15%／20%OFFします。</li>
   <li class="staff" data-for="add">追加プランの割引は、各カードの「割引 ▾」を開くと、プランごとに 10%OFF／20%OFF を設定できます（もう一度押すと解除）。アフター保証は「保証 50%／80%／90%OFF」から選択、セレクト脱毛（追加CP）は割引不可です。24回が無いプランは「12回の定価 × 2」を24回の定価として表示しています。</li>
   <li class="staff" data-for="new">🎓学割（新規のみ）：セットプランの9回・12回・24回で「回数割引20% → さらに20%OFF」（6回は対象外）。当日裁量割引・OPEN記念特別割とは併用できません。</li>
@@ -447,7 +450,7 @@
 </ul>
 
 <script>
-/* ===== 価格表データ（価格表 (8).xlsx A〜D列：使用用途・プラン名・回数・金額） ===== */
+/* ===== 価格表データ（価格表 (9).xlsx A〜D列：使用用途・プラン名・回数・金額） ===== */
 const PRICE_TABLE = [
   ["新規+追加", "フェイス_6回", 6, 98000],
   ["新規+追加", "フェイス_9回", 9, 144000],
@@ -583,24 +586,39 @@ const PRICE_TABLE = [
   ["追加", "どこでも脱毛(制限時間の中でいずれかの部位)_40分_6回", 6, 179700],
   ["追加", "どこでも脱毛(制限時間の中でいずれかの部位)_40分_9回", 9, 256500],
   ["追加", "どこでも脱毛(制限時間の中でいずれかの部位)_40分_12回", 12, 329000],
-  ["追加CP", "【エレポレ】セレクト脱20分_6回", 6, 103008],
-  ["追加CP", "【エレポレ】セレクト脱20分_9回", 9, 147456],
-  ["追加CP", "【エレポレ】セレクト脱20分_12回", 12, 185920],
-  ["追加CP", "【エレポレ】セレクト脱40分_6回", 6, 151008],
-  ["追加CP", "【エレポレ】セレクト脱40分_9回", 9, 218160],
-  ["追加CP", "【エレポレ】セレクト脱40分_12回", 12, 282560],
-  ["追加CP", "【追加】フェイスEP_4回", 4, 20000],
-  ["追加CP", "【追加】フェイスEP_8回", 8, 40000],
-  ["追加CP", "【追加】フェイスEP_12回", 12, 60000],
-  ["追加CP", "【追加】上半身EP_4回", 4, 40000],
-  ["追加CP", "【追加】上半身EP_8回", 8, 80000],
-  ["追加CP", "【追加】上半身EP_12回", 12, 120000],
-  ["追加CP", "【追加】下半身EP_4回", 4, 40000],
-  ["追加CP", "【追加】下半身EP_8回", 8, 80000],
-  ["追加CP", "【追加】下半身EP_12回", 12, 120000],
-  ["追加CP", "【追加】陰部EP_4回", 4, 40000],
-  ["追加CP", "【追加】陰部EP_8回", 8, 80000],
-  ["追加CP", "【追加】陰部EP_12回", 12, 120000],
+  // ※価格表 (9) で「廃止」の【追加】◯◯EP・【エレポレ】セレクト脱は未掲載
+  ["追加CP", "【CP】フェイスEP_4回", 4, 16000],
+  ["追加CP", "【CP】フェイスEP_8回", 8, 30000],
+  ["追加CP", "【CP】フェイスEP_12回", 12, 42000],
+  ["追加CP", "【CP】上半身EP_4回", 4, 32000],
+  ["追加CP", "【CP】上半身EP_8回", 8, 60000],
+  ["追加CP", "【CP】上半身EP_12回", 12, 84000],
+  ["追加CP", "【CP】下半身EP_4回", 4, 32000],
+  ["追加CP", "【CP】下半身EP_8回", 8, 60000],
+  ["追加CP", "【CP】下半身EP_12回", 12, 84000],
+  ["追加CP", "【CP】陰部4ヶ所EP_4回", 4, 32000],
+  ["追加CP", "【CP】陰部4ヶ所EP_8回", 8, 60000],
+  ["追加CP", "【CP】陰部4ヶ所EP_12回", 12, 84000],
+  ["追加CP", "【CP】フェイスEP脱毛_4回", 4, 64000],
+  ["追加CP", "【CP】フェイスEP脱毛_8回", 8, 120000],
+  ["追加CP", "【CP】フェイスEP脱毛_12回", 12, 152880],
+  ["追加CP", "【CP】上半身EP脱毛_4回", 4, 68160],
+  ["追加CP", "【CP】上半身EP脱毛_8回", 8, 127800],
+  ["追加CP", "【CP】上半身EP脱毛_12回", 12, 168000],
+  ["追加CP", "【CP】下半身EP脱毛_4回", 4, 68160],
+  ["追加CP", "【CP】下半身EP脱毛_8回", 8, 127800],
+  ["追加CP", "【CP】下半身EP脱毛_12回", 12, 168000],
+  ["追加CP", "【CP】陰部4ヶ所EP脱毛_4回", 4, 68160],
+  ["追加CP", "【CP】陰部4ヶ所EP脱毛_8回", 8, 127800],
+  ["追加CP", "【CP】陰部4ヶ所EP脱毛_12回", 12, 168000],
+  ["追加CP", "【CP】フェイスEP1回", 1, 2500],
+  ["追加CP", "【CP】フェイスEP脱毛1回", 1, 10000],
+  ["追加CP", "【CP】上半身EP1回", 1, 5500],
+  ["追加CP", "【CP】上半身EP脱毛1回", 1, 11000],
+  ["追加CP", "【CP】下半身EP1回", 1, 5500],
+  ["追加CP", "【CP】下半身EP脱毛1回", 1, 11000],
+  ["追加CP", "【CP】陰部4ヶ所EP1回", 1, 5500],
+  ["追加CP", "【CP】陰部4ヶ所EP脱毛1回", 1, 11000],
   ["追加AF", "アフター保証_ヒゲ脱毛4回", 4, 179100],
   ["追加AF", "アフター保証_ヒゲ脱毛8回", 8, 318200],
   ["追加AF", "アフター保証_ヒゲ脱毛12回", 12, 407300],
@@ -660,6 +678,15 @@ const CATEGORY_LABELS = {
 const USAGE_CATEGORY = { "新規（単パーツ）": "単パーツ", 新規CP: "新規CP", 追加: "追加専用", 追加CP: "追加CP", 追加AF: "アフター保証" };
 const isElepore = key => key.startsWith("【エレポレ】");
 
+/* EPの役務：名前に「脱毛」が入っていれば脱毛効果あり（EP脱毛）、入っていなければEP機能のみ
+   ※「EP」「エレクトロポレーション」を含むプランのみ判定
+     （例：【CP】フェイスEP脱毛・エレクトロポレーション脱毛(フェイス)＝脱毛あり、【CP】フェイスEP・EPボディ＝EPのみ） */
+const EP_KINDS = {
+  hair: { tag: "EP脱毛", note: "脱毛効果あり", group: "■ 追加CP：EP脱毛（脱毛効果あり）［追加のみ］" },
+  only: { tag: "EPのみ", note: "脱毛効果なし", group: "■ 追加CP：EPのみ（脱毛効果なし）［追加のみ］" },
+};
+const epKindOf = key => /EP|エレクトロポレーション/.test(key) ? (/脱毛/.test(key) ? "hair" : "only") : null;
+
 /* プラン名から回数部分を除いてまとめる（例：「眉+小鼻_6回」「エレクトロポレーション脱毛6回(フェイス)」→ 回数なしの名前）
    ※「全⾝」のような互換文字はNFKCで通常の「全身」に揃える */
 const planKeyOf = (name, count) => name.normalize("NFKC").replace(new RegExp(`_?${count}回`), "");
@@ -682,7 +709,8 @@ for (const [usage, fullName, count, price] of PRICE_TABLE) {
     const plans = PLANS_BY_TAB[tab];
     if (!plans.has(key)) {
       const category = USAGE_CATEGORY[usage] ?? (isElepore(key) ? "エレポレ" : "通常");
-      const label = key.replace("【エレポレ】", "").replace(/_/g, " ");
+      // 表示名：【CP】はグループ名でわかるので省略。どこでも脱毛の補足「(制限時間の中でいずれかの部位)」も省略
+      const label = key.replace("【エレポレ】", "").replace("【CP】", "").replace("(制限時間の中でいずれかの部位)", "").replace(/_/g, " ");
       plans.set(key, { key, label, category, options: [] });
     }
     plans.get(key).options.push({ count, price });
@@ -732,9 +760,9 @@ function defaultState() {
         ume:   newPattern([slot("【エレポレ】フェイス", 12), emptySlot(), emptySlot()]),
       },
       add: {
-        matsu: newPattern([slot("全身(上半身+下半身)+ヒゲ全体+エレポレ脱毛", 12), emptySlot(), emptySlot()]),
-        take:  newPattern([slot("EPボディ(施術部位:上半身+下半身+陰部)", 12), emptySlot(), emptySlot()]),
-        ume:   newPattern([slot("眉+小鼻", 12), emptySlot(), emptySlot()]),
+        matsu: newPattern([slot("どこでも脱毛(制限時間の中でいずれかの部位)_40分", 12), emptySlot(), emptySlot()]),
+        take:  newPattern([slot("アフター保証_ヒゲ脱毛", 12), emptySlot(), emptySlot()]),
+        ume:   newPattern([slot("EPボディ(施術部位:上半身+下半身)", 12), emptySlot(), emptySlot()]),
       },
     },
     get patterns() { return this.byTab[this.tab]; }, // 表示中のタブの松竹梅
@@ -889,13 +917,25 @@ function planOptionsHtml() {
   let html = `<option value="">― プランを選択 ―</option>`;
   // 各グループ内は「ALL → その他のセットプラン → 単品」の順（同じ順位の中は価格表の順）
   const rank = p => /ALL/.test(p.key) ? 0 : isSetPlan(p.key) ? 1 : 2;
+  const optionText = (p, cat) =>
+    // エレポレのグループ内では「エレポレ｜」を省略（他グループのエレポレ商品だけに付ける）
+    (isElepore(p.key) && cat !== "エレポレ" ? "エレポレ｜" : "") + p.label
+    // EPの役務は脱毛効果の有無を併記
+    + (epKindOf(p.key) ? `〔${EP_KINDS[epKindOf(p.key)].note}〕` : "");
+  const group = (label, plans, cat) => {
+    if (!plans.length) return;
+    html += `<optgroup label="${label}">`
+      + plans.map(p => `<option value="${p.key}">${optionText(p, cat)}</option>`).join("")
+      + `</optgroup>`;
+  };
   for (const cat of TABS[state.tab].categories) {
     const plans = [...PLANS.values()].filter(p => p.category === cat).sort((a, b) => rank(a) - rank(b));
-    if (!plans.length) continue;
-    html += `<optgroup label="${CATEGORY_LABELS[cat]}">`;
-    // エレポレのグループ内では「エレポレ｜」を省略（他グループのエレポレ商品だけに付ける）
-    plans.forEach(p => { html += `<option value="${p.key}">${isElepore(p.key) && cat !== "エレポレ" ? "エレポレ｜" : ""}${p.label}</option>`; });
-    html += `</optgroup>`;
+    if (cat === "追加CP") {
+      // 追加CPは「EP脱毛（脱毛効果あり）」と「EPのみ（脱毛効果なし）」に分けて表示
+      group(EP_KINDS.hair.group, plans.filter(p => epKindOf(p.key) === "hair"), cat);
+      group(EP_KINDS.only.group, plans.filter(p => epKindOf(p.key) === "only"), cat);
+      group(CATEGORY_LABELS[cat], plans.filter(p => !epKindOf(p.key)), cat);
+    } else group(CATEGORY_LABELS[cat], plans, cat);
   }
   return html;
 }
@@ -1180,7 +1220,9 @@ function updateCard(tier) {
     const keys = plan ? slotKeys(s) : [];
     face.innerHTML = !plan ? "プランを選択"
       : keys.length > 1 ? `<span class="cat-tag">単パーツ ${keys.length}部位</span>` + keys.map(k => PLANS.get(k).label).join("・")
-      : (isElepore(plan.key) ? `<span class="cat-tag">エレポレ</span>` : "") + plan.label;
+      : (isElepore(plan.key) ? `<span class="cat-tag">エレポレ</span>` : "")
+        + (epKindOf(plan.key) ? `<span class="cat-tag ep-${epKindOf(plan.key)}">${EP_KINDS[epKindOf(plan.key)].tag}｜${EP_KINDS[epKindOf(plan.key)].note}</span>` : "")
+        + plan.label;
 
     // 単パーツ：選んだ部位をチップで表示。「＋部位」で全部位を開いて追加・削除
     const partsEl = slotEl.querySelector('[data-role=parts]');
