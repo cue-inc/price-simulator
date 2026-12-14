@@ -992,7 +992,7 @@ function buildCards() {
           <span class="lbl">定価合計</span><span class="val" data-role="list"></span>
           <span class="lbl" data-role="discRow">${state.tab === "add" ? "割引" : "当日割引"}</span><!-- お客様向けの表記（スタッフ用の名称は「当日裁量割引」） --><span class="val minus" data-role="discRow"><span data-role="disc"></span></span>
           <span class="lbl stu-lbl" data-role="stuRow">🎓 学割</span><span class="val minus" data-role="stuRow"><span data-role="stuDisc"></span></span>
-          <span class="lbl sp-lbl" data-role="spRow"><span class="staff">裁量割 </span><span data-role="spRates"></span></span><!-- お客様には率（例：20%OFF）だけを表示 --><span class="val minus" data-role="spRow"><span data-role="spDisc"></span></span>
+          <span class="lbl sp-lbl" data-role="spRow"><span data-role="spRates"></span></span><!-- 裁量割は名前を出さず率（例：20%OFF）だけを表示 --><span class="val minus" data-role="spRow"><span data-role="spDisc"></span></span>
           <span class="lbl bonus-lbl" data-role="bonusRow"><span data-role="bonusLbl"></span></span><span class="val bonus-lbl" data-role="bonusRow">¥0</span>
         </div>
         <div class="total"><span class="lbl">お支払総額</span><span class="val num" data-role="total"></span></div>
@@ -1258,7 +1258,8 @@ function updateCard(tier) {
       : (p.rate || p.special)
         ? `<span class="strike">${yen(p.list)}</span>`
           + (p.rate ? `<span class="off-tag">${pct(p.rate)}%OFF</span>` : "")
-          + (p.special ? `<span class="sp-tag"><span class="staff">裁量</span>＋${pct(p.special)}%OFF</span>` : "") // お客様には「＋20%OFF」のように率だけ
+          // 裁量割は名前を出さず率だけ。当日割引と重なるときは「＋20%OFF」、単独なら「20%OFF」
+          + (p.special ? `<span class="sp-tag">${p.rate ? "＋" : ""}${pct(p.special)}%OFF</span>` : "")
           + `<b>${yen(p.discounted)}</b>`
         : `<b>${yen(p.list)}</b>`;
 
@@ -1293,9 +1294,9 @@ function updateCard(tier) {
   card.querySelector('[data-role=stuDisc]').textContent = "−" + yen(t.studentDisc);
   card.querySelectorAll('[data-role=spRow]').forEach(el => el.hidden = !t.specialDisc);
   card.querySelector('[data-role=spDisc]').textContent = "−" + yen(t.specialDisc);
-  // 裁量割の行：お客様には率だけ（例：「20%OFF」、プランごとに率が違えば「10%・20%OFF」）
-  card.querySelector('[data-role=spRates]').textContent =
-    t.specialRates.length ? "＋" + t.specialRates.map(r => Math.round(r * 100) + "%").join("・") + "OFF" : "";
+  // 裁量割の行：名前を出さず率だけ（例：「＋20%OFF」、プランごとに率が違えば「＋10%・20%OFF」。当日割引がなければ「＋」なし）
+  card.querySelector('[data-role=spRates]').textContent = t.specialRates.length
+    ? (t.countDisc ? "＋" : "") + t.specialRates.map(r => Math.round(r * 100) + "%").join("・") + "OFF" : "";
   card.querySelectorAll('[data-role=bonusRow]').forEach(el => el.hidden = !t.bonus);
   card.querySelector('[data-role=bonusLbl]').textContent = t.bonus ? `3回特典（${t.bonus.label}）` : "";
 
