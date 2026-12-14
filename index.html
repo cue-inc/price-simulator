@@ -426,7 +426,7 @@
     <div class="bar">
       <span class="group-label">全プランに適用（各カードの「割引 ▾」でプランごとにも設定可）　当日裁量割引</span>
       <div class="seg rate-seg" id="transferSeg"></div>
-      <span class="group-label" data-for="new">OPEN記念特別割（12回以上+セットプラン限定）</span>
+      <span class="group-label" data-for="new">裁量割（12回以上+セットプラン限定）</span>
       <div class="seg rate-seg" id="specialSeg" data-for="new"></div>
     </div>
   </div>
@@ -437,12 +437,12 @@
 </main>
 
 <ul class="note">
-  <li>金額は価格表（価格表 (9).xlsx）の「金額」を定価として、選択した割引を適用しています（1円未満は、当日割引・追加割引は四捨五入、特別割引は0.1円以上を繰り上げ）。新規・追加タブには、A列「使用用途」に応じたプランを表示しています。</li>
-  <li class="staff" data-for="new">OPEN記念特別割（新規のみ）は「12回以上」かつ「セットプラン（ALL、またはかっこの外に ＋ を含む）」が対象で、当日裁量割引後の金額からさらに10%／15%／20%OFFします。</li>
+  <li>金額は価格表（価格表 (9).xlsx）の「金額」を定価として、選択した割引を適用しています（1円未満は四捨五入。2つ目の割引は0.1円以上を繰り上げ）。新規・追加タブには、A列「使用用途」に応じたプランを表示しています。</li>
+  <li class="staff" data-for="new">裁量割（新規のみ）は「12回以上」かつ「セットプラン（ALL、またはかっこの外に ＋ を含む）」が対象で、当日裁量割引後の金額からさらに10%／15%／20%OFFします。</li>
   <li class="staff" data-for="add">追加プランの割引は、各カードの「割引 ▾」を開くと、プランごとに 10%OFF／20%OFF を設定できます（もう一度押すと解除）。アフター保証は「保証 50%／80%／90%OFF」から選択、セレクト脱毛（追加CP）は割引不可です。24回が無いプランは「12回の定価 × 2」を24回の定価として表示しています。</li>
-  <li class="staff" data-for="new">🎓学割（新規のみ）：セットプランの9回・12回・24回で「回数割引20% → さらに20%OFF」（6回は対象外）。当日裁量割引・OPEN記念特別割とは併用できません。</li>
+  <li class="staff" data-for="new">🎓学割（新規のみ）：セットプランの9回・12回・24回で「回数割引20% → さらに20%OFF」（6回は対象外）。当日裁量割引・裁量割とは併用できません。</li>
   <li class="staff" data-for="new">セットプランの6回は、当日裁量割引10%のみ使えます（15%・20%は表示されず、全体で15%・20%を選んでも10%になります）。</li>
-  <li class="staff" data-for="new">単パーツは割引（当日裁量割引・OPEN記念特別割）の対象外です。</li>
+  <li class="staff" data-for="new">単パーツは割引（当日裁量割引・裁量割）の対象外です。</li>
   <li class="staff" data-for="new">割引は上部の「当日裁量割引」で全体に一括適用、各カードの「割引 ▾」を開くとプランごとに個別適用できます（全体を切り替えると個別設定はリセットされます）。</li>
   <li>分割払いは概算です（最大50回）。頭金は分割手数料の対象外です。実際のお支払額は信販会社の計算により異なる場合があります。</li>
   <li class="staff">計算方式：アドオン方式＝分割手数料は「分割元金 × 月あたり料率 × 回数」。年利方式＝元利均等返済・実質年率で計算。</li>
@@ -644,15 +644,15 @@ const ADD_DISCOUNT_GROUPS = {
   normal: { rates: [0.1, 0.2],      prefix: "",      applies: cat => cat === "追加専用" || cat === "通常" || cat === "エレポレ" },
   af:     { rates: [0.5, 0.8, 0.9], prefix: "保証 ", applies: cat => cat === "アフター保証" },
 };
-/* 特別割（新規のみ）：12回以上 かつ セットプラン（プラン名に「ALL」か、かっこの外に「+」を含む）に、当日裁量割引後の金額からさらに10%／15%／20%OFF
+/* 裁量割（新規のみ）：12回以上 かつ セットプラン（プラン名に「ALL」か、かっこの外に「+」を含む）に、当日裁量割引後の金額からさらに10%／15%／20%OFF
    ※「全身(上半身+下半身)」のように、かっこ内の「+」だけのプランはセットプランではないため対象外 */
-const SPECIAL_RATES = [0.1, 0.15, 0.2]; // 特別10%／特別15%／特別20%
+const SPECIAL_RATES = [0.1, 0.15, 0.2]; // 裁量10%／裁量15%／裁量20%
 const SPECIAL_MIN_COUNT = 12;
 const isSetPlan = planKey => /ALL|[+＋]/.test(planKey.replace(/[（(][^）)]*[）)]/g, ""));
 const isSpecialEligible = (planKey, count) => count >= SPECIAL_MIN_COUNT && isSetPlan(planKey);
 
-/* 学割（新規のみ）：セットプランの9回以上で「回数に応じた割引 → さらに20%OFF」（6回は対象外）。当日裁量割引・特別割とは併用不可
-   端数処理は当日割引→特別割と同じ（回数割引は四捨五入、20%は0.1円以上繰り上げ） */
+/* 学割（新規のみ）：セットプランの9回以上で「回数に応じた割引 → さらに20%OFF」（6回は対象外）。当日裁量割引・裁量割とは併用不可
+   端数処理は当日割引→裁量割と同じ（回数割引は四捨五入、20%は0.1円以上繰り上げ） */
 const STUDENT_COUNT_RATES = { 9: 0.2, 12: 0.2, 24: 0.2 }; // 学割は9回も20%
 const STUDENT_EXTRA_RATE = 0.2;
 const isStudentEligible = (planKey, count) => isSetPlan(planKey) && STUDENT_COUNT_RATES[count] !== undefined;
@@ -748,7 +748,7 @@ function defaultState() {
     mode: "tiers",
     instOpen: false,
     transfer: 0, // 当日裁量割引の率（0＝未使用。初期状態は未使用）
-    special: 0, // 特別割の率（0＝未使用）
+    special: 0, // 裁量割の率（0＝未使用）
     calc: "addon",                   // 分割の計算方式：addon（社内標準）／apr
     rates: { addon: 0.8, apr: 14.8 }, // アドオン料率（%/月）／実質年率（%/年）
     tab: "new",
@@ -769,7 +769,7 @@ function defaultState() {
   };
 }
 /* variant：同じ回数で金額が複数あるプラン（ヒゲ脱毛3部位 3回の ¥7,800／¥3,300）の何番目の金額か */
-/* transfer / special：新規タブのプランごとの当日裁量割引・特別割の率（null＝上部の全体設定に従う） */
+/* transfer / special：新規タブのプランごとの当日裁量割引・裁量割の率（null＝上部の全体設定に従う） */
 /* addRate：追加タブのプランごとの割引率（0＝なし） */
 function slot(plan, count) { return { plan, count, variant: 0, transfer: null, special: null, addRate: 0, student: false }; }
 function emptySlot() { return slot("", null); }
@@ -812,7 +812,7 @@ const slotRate = (pat, s) => state.tab === "add"
 
 /* 割引後の金額。0.8 などの小数誤差でずれないよう、整数の%（price × (100−%) の整数）で計算
    ・当日割引／追加タブの割引：1円未満を四捨五入
-   ・特別割引（当日割引の後にかける）：1円未満が 0.1円以上なら繰り上げ、0.1円未満は切り捨て */
+   ・裁量割（当日割引の後にかける）：1円未満が 0.1円以上なら繰り上げ、0.1円未満は切り捨て */
 const pctInt = rate => Math.round(rate * 100);
 const applyDiscount = (price, rate) => Math.round(price * (100 - pctInt(rate)) / 100);
 function applySpecialDiscount(price, rate) {
@@ -830,7 +830,7 @@ function priceOf(pat, s) {
   if (!plan) return null;
   const rate = slotRate(pat, s);
   const student = slotStudent(s);
-  // 2段目の割引：学割なら +20%、そうでなければ特別割の率（どちらも新規のみ）
+  // 2段目の割引：学割なら +20%、そうでなければ裁量割の率（どちらも新規のみ）
   const special = student ? STUDENT_EXTRA_RATE : state.tab === "new" ? slotSpecial(s) : 0;
   let list = 0, afterCount = 0, discounted = 0;
   for (const key of slotKeys(s)) {
@@ -992,7 +992,7 @@ function buildCards() {
           <span class="lbl">定価合計</span><span class="val" data-role="list"></span>
           <span class="lbl" data-role="discRow">${state.tab === "add" ? "割引" : "当日割引"}</span><!-- お客様向けの表記（スタッフ用の名称は「当日裁量割引」） --><span class="val minus" data-role="discRow"><span data-role="disc"></span></span>
           <span class="lbl stu-lbl" data-role="stuRow">🎓 学割</span><span class="val minus" data-role="stuRow"><span data-role="stuDisc"></span></span>
-          <span class="lbl sp-lbl" data-role="spRow">特別割引</span><!-- お客様向けの表記（スタッフ用の名称は「OPEN記念特別割」） --><span class="val minus" data-role="spRow"><span data-role="spDisc"></span></span>
+          <span class="lbl sp-lbl" data-role="spRow"><span class="staff">裁量割 </span><span data-role="spRates"></span></span><!-- お客様には率（例：20%OFF）だけを表示 --><span class="val minus" data-role="spRow"><span data-role="spDisc"></span></span>
           <span class="lbl bonus-lbl" data-role="bonusRow"><span data-role="bonusLbl"></span></span><span class="val bonus-lbl" data-role="bonusRow">¥0</span>
         </div>
         <div class="total"><span class="lbl">お支払総額</span><span class="val num" data-role="total"></span></div>
@@ -1108,7 +1108,7 @@ function buildCards() {
         const s = pat.slots[i];
         if (btn.dataset.sd) s.student = !slotStudent(s);                                                       // 新規：学割（他の割引と併用不可）
         else if (btn.dataset.st) { const r = +btn.dataset.st; s.transfer = slotTransfer(s) === r ? 0 : r; }      // 新規：当日裁量割引
-        else if (btn.dataset.ss) { const r = +btn.dataset.ss; s.special = slotSpecial(s) === r ? 0 : r; } // 新規：特別割
+        else if (btn.dataset.ss) { const r = +btn.dataset.ss; s.special = slotSpecial(s) === r ? 0 : r; } // 新規：裁量割
         else { const r = +btn.dataset.sa; s.addRate = s.addRate === r ? 0 : r; }                          // 追加
         updateCard(tier);
       });
@@ -1195,15 +1195,19 @@ const bonusOf = pat => bonusEligible(pat) ? BONUS_PLANS.find(b => b.key === pat.
 function patternTotals(tier) {
   const pat = state.patterns[tier];
   let list = 0, countDisc = 0, specialDisc = 0, studentDisc = 0, total = 0, n = 0;
+  const specialRates = new Set(); // カード内で使っている裁量割の率（お客様向けの表示用）
   for (const s of pat.slots) {
     const p = priceOf(pat, s);
     if (!p) continue;
     list += p.list; total += p.discounted; n++;
     // 学割は他の割引と区別して1行にまとめて表示
     if (p.student) studentDisc += p.list - p.discounted;
-    else { countDisc += p.list - p.afterCount; specialDisc += p.afterCount - p.discounted; }
+    else {
+      countDisc += p.list - p.afterCount; specialDisc += p.afterCount - p.discounted;
+      if (p.special) specialRates.add(p.special);
+    }
   }
-  return { list, countDisc, specialDisc, studentDisc, bonus: bonusOf(pat), total, n }; // 特典は¥0のため合計に影響しない
+  return { list, countDisc, specialDisc, specialRates: [...specialRates].sort(), studentDisc, bonus: bonusOf(pat), total, n }; // 特典は¥0のため合計に影響しない
 }
 
 function updateCard(tier) {
@@ -1254,12 +1258,12 @@ function updateCard(tier) {
       : (p.rate || p.special)
         ? `<span class="strike">${yen(p.list)}</span>`
           + (p.rate ? `<span class="off-tag">${pct(p.rate)}%OFF</span>` : "")
-          + (p.special ? `<span class="sp-tag">特別${pct(p.special)}%OFF</span>` : "")
+          + (p.special ? `<span class="sp-tag"><span class="staff">裁量</span>＋${pct(p.special)}%OFF</span>` : "") // お客様には「＋20%OFF」のように率だけ
           + `<b>${yen(p.discounted)}</b>`
         : `<b>${yen(p.list)}</b>`;
 
     // このプランの割引ボタン
-    //   新規：学割（セットプランのみ）、当日裁量割引＋特別割（学割中は併用不可のため出さない。単パーツは割引不可）
+    //   新規：学割（セットプランのみ）、当日裁量割引＋裁量割（学割中は併用不可のため出さない。単パーツは割引不可）
     //   追加：プランのグループの率（通常 10%/20%、アフター保証 50/80/90%。セレクト脱毛など追加CPは割引不可）
     const group = state.tab === "add" ? discGroupOf(s.plan) : null;
     const studentBtn = isStudentEligible(s.plan, s.count)
@@ -1271,7 +1275,7 @@ function updateCard(tier) {
           : studentBtn
             + transferRatesFor(s).map(r => `<button class="dtog ${slotTransfer(s) === r ? "" : "off"}" data-st="${r}">${pct(r)}%OFF</button>`).join("")
             + (isSpecialEligible(s.plan, s.count)
-              ? SPECIAL_RATES.map(r => `<button class="dtog ${slotSpecial(s) === r ? "" : "off"}" data-ss="${r}">特別${pct(r)}%</button>`).join("")
+              ? SPECIAL_RATES.map(r => `<button class="dtog ${slotSpecial(s) === r ? "" : "off"}" data-ss="${r}">裁量${pct(r)}%</button>`).join("")
               : ""))
         : group
           ? ADD_DISCOUNT_GROUPS[group].rates.map(r =>
@@ -1289,6 +1293,9 @@ function updateCard(tier) {
   card.querySelector('[data-role=stuDisc]').textContent = "−" + yen(t.studentDisc);
   card.querySelectorAll('[data-role=spRow]').forEach(el => el.hidden = !t.specialDisc);
   card.querySelector('[data-role=spDisc]').textContent = "−" + yen(t.specialDisc);
+  // 裁量割の行：お客様には率だけ（例：「20%OFF」、プランごとに率が違えば「10%・20%OFF」）
+  card.querySelector('[data-role=spRates]').textContent =
+    t.specialRates.length ? "＋" + t.specialRates.map(r => Math.round(r * 100) + "%").join("・") + "OFF" : "";
   card.querySelectorAll('[data-role=bonusRow]').forEach(el => el.hidden = !t.bonus);
   card.querySelector('[data-role=bonusLbl]').textContent = t.bonus ? `3回特典（${t.bonus.label}）` : "";
 
@@ -1423,11 +1430,11 @@ discFoldBtn.addEventListener("click", () => {
   discFoldBtn.setAttribute("aria-expanded", open);
 });
 /* 新規タブの全体割引（各プランの「割引」で個別にも設定可。追加タブの割引は各カードで設定）
-   当日裁量割引【なし｜10%OFF｜15%OFF｜20%OFF】、特別割【なし｜特別10%｜特別15%｜特別20%】 */
+   当日裁量割引【なし｜10%OFF｜15%OFF｜20%OFF】、裁量割【なし｜裁量10%｜裁量15%｜裁量20%】 */
 const pctOf = r => Math.round(r * 100);
 const GLOBAL_DISCOUNTS = [
   { seg: document.getElementById("transferSeg"), key: "transfer", rates: TRANSFER_RATES, label: r => `${pctOf(r)}%OFF` },
-  { seg: document.getElementById("specialSeg"),  key: "special",  rates: SPECIAL_RATES,  label: r => `特別${pctOf(r)}%` },
+  { seg: document.getElementById("specialSeg"),  key: "special",  rates: SPECIAL_RATES,  label: r => `裁量${pctOf(r)}%` },
 ];
 GLOBAL_DISCOUNTS.forEach(({ seg, key, rates, label }) => {
   seg.innerHTML = [0, ...rates].map(r => `<button data-rate="${r}">${r ? label(r) : "なし"}</button>`).join("");
